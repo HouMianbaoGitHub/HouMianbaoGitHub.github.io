@@ -1,8 +1,15 @@
 """Build CVs (Word + PDF) from the same data as the website.
 
-    python build_cv.py                 # zh + en, Word + PDF
-    python build_cv.py --lang zh       # only the Chinese CV
-    python build_cv.py --no-pdf        # Word only
+    python build_cv.py                         # every variant, Word + PDF
+    python build_cv.py --variant cn            # 中国教职版 only
+    python build_cv.py --variant recent --lang en
+    python build_cv.py --no-pdf                # Word only
+
+Variants
+    full    complete academic CV                      (zh, en)
+    cn      中国教职版: adds output statistics and 代表性成果 (zh)
+    recent  last five years only, 2–3 pages             (zh, en)
+    ja      研究者履歴書・業績一覧                        (ja)
 
 Public data : content/site.yaml            (this repository)
 Private data: ../cv-data/private.yaml      (outside the repository; optional)
@@ -30,37 +37,54 @@ DATA = yaml.safe_load((ROOT / "content" / "site.yaml").read_text(encoding="utf-8
 DEFAULT_PRIVATE = ROOT.parent / "cv-data" / "private.yaml"
 DEFAULT_OUT = ROOT.parent / "cv-data" / "output"
 SITE_URL = "https://houmianbaogithub.github.io"
+TODAY = date.today()
+RECENT_FROM = TODAY.year - 4          # "last five years" = this year and the four before
+
+VARIANTS = {"full": ["zh", "en"], "cn": ["zh"], "recent": ["zh", "en"], "ja": ["ja"]}
+TITLES = {
+    ("full", "zh"): "学术简历", ("full", "en"): "Curriculum Vitae",
+    ("cn", "zh"): "学术简历", ("recent", "zh"): "学术简历（近五年）",
+    ("recent", "en"): "Curriculum Vitae (last five years)", ("ja", "ja"): "研究者履歴書・業績一覧",
+}
 
 ME = re.compile(r"(Zhang, T\.\*?|ZHANG, T\.|张砣|張砣)")
 ACCENT = RGBColor(0x1F, 0x6F, 0x78)
+GREY = RGBColor(0x55, 0x55, 0x55)
 
 FONTS = {
     "zh": {"latin": "Times New Roman", "east": "SimSun", "head_east": "SimHei", "size": 10.5},
     "en": {"latin": "Times New Roman", "east": "SimSun", "head_east": "SimHei", "size": 10.5},
+    "ja": {"latin": "Times New Roman", "east": "Yu Mincho", "head_east": "Yu Gothic", "size": 10.5},
 }
 
 LBL = {
-    "summary":    {"zh": "研究特色", "en": "Profile"},
-    "interests":  {"zh": "研究领域", "en": "Research interests"},
-    "experience": {"zh": "工作经历", "en": "Employment"},
-    "education":  {"zh": "教育背景", "en": "Education"},
-    "visiting":   {"zh": "海外访学经历", "en": "Visiting positions & overseas programmes"},
-    "grants":     {"zh": "科研项目", "en": "Research grants"},
-    "journal":    {"zh": "期刊论文", "en": "Journal articles"},
-    "review":     {"zh": "审稿中论文", "en": "Papers under review"},
-    "working":    {"zh": "工作论文", "en": "Working papers"},
-    "books":      {"zh": "著作", "en": "Books"},
-    "talks":      {"zh": "学术报告与会议论文", "en": "Conference presentations & invited talks"},
-    "teaching":   {"zh": "教学", "en": "Teaching"},
-    "honors":     {"zh": "荣誉及奖学金", "en": "Honours & scholarships"},
-    "service":    {"zh": "学术服务与学会", "en": "Service & memberships"},
-    "thesis":     {"zh": "博士论文", "en": "Doctoral dissertation"},
-    "code":       {"zh": "开源模型与代码", "en": "Open-source models & code"},
-    "web":        {"zh": "个人主页", "en": "Homepage"},
-    "updated":    {"zh": "更新日期", "en": "Updated"},
-    "submitted":  {"zh": "投稿至", "en": "submitted to"},
-    "amount":     {"zh": "资助金额", "en": "Amount"},
+    "summary":    {"zh": "研究特色", "en": "Profile", "ja": "研究概要"},
+    "interests":  {"zh": "研究领域", "en": "Research interests", "ja": "研究分野"},
+    "highlights": {"zh": "代表性成果", "en": "Selected publications", "ja": "主要業績"},
+    "stats":      {"zh": "成果概况", "en": "Overview", "ja": "業績概要"},
+    "experience": {"zh": "工作经历", "en": "Employment", "ja": "職歴"},
+    "education":  {"zh": "教育背景", "en": "Education", "ja": "学歴"},
+    "visiting":   {"zh": "海外访学经历", "en": "Visiting positions & overseas programmes", "ja": "在外研究・海外派遣"},
+    "grants":     {"zh": "科研项目", "en": "Research grants", "ja": "競争的研究資金"},
+    "journal":    {"zh": "期刊论文", "en": "Journal articles", "ja": "学術論文（査読付）"},
+    "review":     {"zh": "审稿中论文", "en": "Papers under review", "ja": "投稿中論文"},
+    "working":    {"zh": "工作论文", "en": "Working papers", "ja": "ワーキングペーパー"},
+    "books":      {"zh": "著作", "en": "Books", "ja": "著書"},
+    "talks":      {"zh": "学术报告与会议论文", "en": "Conference presentations & invited talks", "ja": "学会発表・招待講演"},
+    "teaching":   {"zh": "教学", "en": "Teaching", "ja": "担当授業"},
+    "honors":     {"zh": "荣誉及奖学金", "en": "Honours & scholarships", "ja": "受賞・奨学金"},
+    "service":    {"zh": "学术服务与学会", "en": "Service & memberships", "ja": "社会・学会活動"},
+    "thesis":     {"zh": "博士论文", "en": "Doctoral dissertation", "ja": "博士論文"},
+    "code":       {"zh": "开源模型与代码", "en": "Open-source models & code", "ja": "公開モデル・コード"},
+    "web":        {"zh": "个人主页", "en": "Homepage", "ja": "ホームページ"},
+    "updated":    {"zh": "更新日期", "en": "Updated", "ja": "作成日"},
+    "submitted":  {"zh": "投稿至", "en": "submitted to", "ja": "投稿先"},
+    "amount":     {"zh": "资助金额", "en": "Amount", "ja": "金額"},
+    "thesis_uni": {"zh": "京都大学", "en": "Kyoto University", "ja": "京都大学"},
 }
+
+SEP = {"zh": "、", "en": "; ", "ja": "、"}
+COMMA = {"zh": "，", "en": ", ", "ja": "、"}
 
 
 def t(value, lang):
@@ -73,9 +97,18 @@ def by_id(items):
     return {i["id"]: i for i in (items or [])} if isinstance(items, list) else (items or {})
 
 
+def end_year(period: str) -> int:
+    years = [int(y) for y in re.findall(r"(?:19|20)\d\d", str(period))]
+    return max(years) if years else 0
+
+
+def flat(text: str, lang: str) -> str:
+    return " ".join(text.split()) if lang == "en" else "".join(text.split())
+
+
 # ------------------------------------------------------------------ docx helpers
 class CV:
-    def __init__(self, lang: str):
+    def __init__(self, lang: str, title: str):
         self.lang = lang
         self.f = FONTS[lang]
         self.doc = Document()
@@ -89,14 +122,12 @@ class CV:
         st.element.rPr.rFonts.set(qn("w:eastAsia"), self.f["east"])
         pf = st.paragraph_format
         pf.space_before, pf.space_after, pf.line_spacing = Pt(0), Pt(2), 1.15
-        self._footer()
-
-    def _footer(self):
-        p = self.doc.sections[0].footer.paragraphs[0]
+        self.doc.core_properties.title = title
+        self.doc.core_properties.author = "ZHANG Tuo"
+        p = sec.footer.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        r = p.add_run(f"{LBL['updated'][self.lang]}: {date.today().isoformat()}  ·  {SITE_URL}")
-        r.font.size = Pt(8)
-        r.font.color.rgb = RGBColor(0x77, 0x77, 0x77)
+        self.run(p, f"{title}  ·  {LBL['updated'][lang]}: {TODAY.isoformat()}  ·  {SITE_URL}",
+                 size=8, color=RGBColor(0x77, 0x77, 0x77))
 
     def run(self, p, text, bold=False, italic=False, size=None, color=None, head=False):
         r = p.add_run(text)
@@ -110,9 +141,8 @@ class CV:
         return r
 
     def rich(self, p, text, base_bold=False):
-        """Render **bold**, *italic* and bold-face the author's own name."""
-        text = str(text)
-        for tok in re.split(r"(\*\*.+?\*\*|(?<![\w*])\*[^*\s][^*]*?\*(?![\w*]))", text):
+        """Render **bold**, *italic*, and bold-face the author's own name."""
+        for tok in re.split(r"(\*\*.+?\*\*|(?<![\w*])\*[^*\s][^*]*?\*(?![\w*]))", str(text)):
             if not tok:
                 continue
             if tok.startswith("**"):
@@ -126,216 +156,265 @@ class CV:
 
     def heading(self, text):
         p = self.doc.add_paragraph()
-        p.paragraph_format.space_before = Pt(10)
-        p.paragraph_format.space_after = Pt(4)
-        p.paragraph_format.keep_with_next = True
+        pf = p.paragraph_format
+        pf.space_before, pf.space_after, pf.keep_with_next = Pt(10), Pt(4), True
         self.run(p, text, bold=True, size=self.f["size"] + 1.5, color=ACCENT, head=True)
-        pPr = p._p.get_or_add_pPr()
-        bdr = OxmlElement("w:pBdr")
-        bottom = OxmlElement("w:bottom")
+        bdr, bottom = OxmlElement("w:pBdr"), OxmlElement("w:bottom")
         for k, v in {"w:val": "single", "w:sz": "6", "w:space": "1", "w:color": "1F6F78"}.items():
             bottom.set(qn(k), v)
         bdr.append(bottom)
-        pPr.append(bdr)
+        p._p.get_or_add_pPr().append(bdr)
 
-    def para(self, text="", indent=0.0, after=2):
+    def para(self, text="", after=2):
         p = self.doc.add_paragraph()
-        p.paragraph_format.left_indent = Cm(indent)
         p.paragraph_format.space_after = Pt(after)
         if text:
             self.rich(p, text)
         return p
 
-    def numbered(self, n, width=0.8):
+    def hanging(self, marker, width, color=None):
         p = self.doc.add_paragraph()
         pf = p.paragraph_format
         pf.left_indent, pf.first_line_indent = Cm(width), Cm(-width)
         pf.space_after = Pt(3)
         pf.tab_stops.add_tab_stop(Cm(width))
-        self.run(p, f"[{n}]\t")
+        self.run(p, f"{marker}\t", color=color)
         return p
 
-    def bullet(self, text, width=0.5):
-        p = self.doc.add_paragraph()
-        pf = p.paragraph_format
-        pf.left_indent, pf.first_line_indent = Cm(width), Cm(-width)
-        pf.space_after = Pt(2)
-        pf.tab_stops.add_tab_stop(Cm(width))
-        self.run(p, "•\t", color=ACCENT)
+    def bullet(self, text):
+        p = self.hanging("•", 0.5, ACCENT)
         self.rich(p, text)
         return p
 
     def rows(self, entries, period_w=3.4):
-        """Two-column block: period | content (content may be a list of lines)."""
+        """Two-column block: period | content. Content: str or list of str / (str, 'bold'|'meta')."""
         tbl = self.doc.add_table(rows=0, cols=2)
         tbl.alignment = WD_TABLE_ALIGNMENT.LEFT
         tbl.autofit = False
         for period, lines in entries:
             cells = tbl.add_row().cells
             cells[0].width, cells[1].width = Cm(period_w), Cm(17.0 - period_w)
-            p0 = cells[0].paragraphs[0]
-            self.run(p0, period, color=RGBColor(0x55, 0x55, 0x55))
-            lines = lines if isinstance(lines, list) else [lines]
-            for i, line in enumerate(lines):
+            self.run(cells[0].paragraphs[0], period, color=GREY)
+            for i, line in enumerate(lines if isinstance(lines, list) else [lines]):
                 p = cells[1].paragraphs[0] if i == 0 else cells[1].add_paragraph()
                 p.paragraph_format.space_after = Pt(1)
-                if isinstance(line, tuple):  # (text, style)
+                if isinstance(line, tuple):
                     txt, style = line
                     if style == "bold":
                         self.rich(p, txt, base_bold=True)
                     else:
-                        self.run(p, txt, size=self.f["size"] - 1, color=RGBColor(0x55, 0x55, 0x55))
+                        self.run(p, txt, size=self.f["size"] - 1, color=GREY)
                 else:
                     self.rich(p, line)
             for c in cells:
                 c.paragraphs[-1].paragraph_format.space_after = Pt(4)
 
-    def save(self, path: Path):
-        self.doc.save(path)
 
+# ------------------------------------------------------------------ sections
+class Builder:
+    def __init__(self, variant: str, lang: str, priv: dict):
+        self.v, self.lang, self.priv = variant, lang, priv
+        self.cv = CV(lang, TITLES[(variant, lang)])
+        self.pj = by_id(priv.get("journal_articles"))
+        self.pr = by_id(priv.get("under_review"))
+        self.pg = by_id(priv.get("grants"))
+        self.recent = variant == "recent"
 
-# ------------------------------------------------------------------ content
-def build(lang: str, priv: dict) -> CV:
-    cv = CV(lang)
-    p_ = DATA["profile"]
-    pj = by_id(priv.get("journal_articles"))
-    pr = by_id(priv.get("under_review"))
-    pg = by_id(priv.get("grants"))
+    # -- filters
+    def articles(self):
+        a = DATA["journal_articles"]
+        return [x for x in a if x["year"] >= RECENT_FROM] if self.recent else a
 
-    # header
-    h = cv.doc.add_paragraph()
-    h.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    name = "张 砣" if lang == "zh" else "Tuo ZHANG"
-    alt = "Tuo ZHANG" if lang == "zh" else "张砣"
-    cv.run(h, name, bold=True, size=20, head=True)
-    cv.run(h, f"   {alt}", size=11, color=RGBColor(0x66, 0x66, 0x66))
-    for line in (f"{t(p_['position'], lang)}，{t(p_['affiliation'], lang)}" if lang == "zh"
-                 else f"{t(p_['position'], lang)}, {t(p_['affiliation'], lang)}",
-                 t(priv.get("contact", {}).get("address", ""), lang)):
-        if line:
-            q = cv.doc.add_paragraph()
-            q.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            q.paragraph_format.space_after = Pt(0)
-            cv.run(q, line, size=cv.f["size"] - 0.5)
-    emails = "; ".join(x for x in (p_["email"], priv.get("contact", {}).get("email_extra")) if x)
-    q = cv.doc.add_paragraph()
-    q.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    cv.run(q, f"Email: {emails}   ·   {LBL['web'][lang]}: {SITE_URL}", size=cv.f["size"] - 0.5)
+    def grants(self):
+        g = DATA["grants"]
+        return [x for x in g if end_year(x["period"]) >= RECENT_FROM] if self.recent else g
 
-    # profile
-    summary = t(priv.get("summary", {}), lang)
-    if summary:
-        cv.heading(LBL["summary"][lang])
-        cv.para(" ".join(summary.split()) if lang == "en" else "".join(summary.split()))
-    cv.heading(LBL["interests"][lang])
-    cv.para(("、" if lang == "zh" else "; ").join(t(DATA["interests"], lang)))
+    def talks(self):
+        out = []
+        for y in DATA["presentations"]:
+            yr = y["year"] if isinstance(y["year"], int) else end_year(y["year"])
+            if not self.recent or yr >= RECENT_FROM:
+                out.append(y)
+        return out
 
-    # employment / education / visiting
-    exp = [e for e in DATA["experience"] if e.get(lang)]
-    exp_entries = [(e["period"], e[lang]) for e in exp]
-    if lang == "en":
-        exp_entries += [(e["period"], e["en"]) for e in priv.get("experience_extra_en", [])]
-    cv.heading(LBL["experience"][lang]); cv.rows(exp_entries)
-    cv.heading(LBL["education"][lang]); cv.rows([(e["period"], e[lang]) for e in DATA["education"]])
-    cv.heading(LBL["visiting"][lang]); cv.rows([(e["period"], e[lang]) for e in DATA["visiting"]])
+    # -- pieces
+    def header(self):
+        cv, lang, p_ = self.cv, self.lang, DATA["profile"]
+        h = cv.doc.add_paragraph()
+        h.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        name, alt = {"zh": ("张 砣", "Tuo ZHANG"), "en": ("Tuo ZHANG", "张砣"), "ja": ("張 砣", "ZHANG Tuo")}[lang]
+        cv.run(h, name, bold=True, size=20, head=True)
+        cv.run(h, f"   {alt}", size=11, color=RGBColor(0x66, 0x66, 0x66))
+        pos = t(p_["position"], lang)
+        aff = t(p_["affiliation"], lang)
+        line1 = f"{aff} {pos}" if lang == "ja" else (f"{pos}，{aff}" if lang == "zh" else f"{pos}, {aff}")
+        addr = t(self.priv.get("contact", {}).get("address", ""), lang)
+        emails = "; ".join(x for x in (p_["email"], self.priv.get("contact", {}).get("email_extra")) if x)
+        for line in (line1, addr, f"Email: {emails}   ·   {LBL['web'][lang]}: {SITE_URL}"):
+            if line:
+                q = cv.doc.add_paragraph()
+                q.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                q.paragraph_format.space_after = Pt(0)
+                cv.run(q, line, size=cv.f["size"] - 0.5)
+        cv.doc.paragraphs[-1].paragraph_format.space_after = Pt(4)
 
-    # grants
-    cv.heading(LBL["grants"][lang])
-    g_entries = []
-    for g in DATA["grants"]:
-        extra = pg.get(g["id"], {})
-        lines = [(g["title"], "bold")]
-        note = t(g.get("title_note", ""), lang)
-        if note:
-            lines.append(((f"（{note}）" if lang == "zh" else f"({note})"), "meta"))
-        meta = f"{t(g['role'], lang)} · {t(g['funder'], lang)}"
-        if extra.get("amount"):
-            meta += f" · {LBL['amount'][lang]}: {t(extra['amount'], lang)}"
-        if lang == "zh" and extra.get("equiv"):
-            meta += f"（{extra['equiv']}）"
-        lines.append((meta, "meta"))
-        g_entries.append((g["period"], lines))
-    cv.rows(g_entries, period_w=2.4)
+    def profile(self):
+        s = t(self.priv.get("summary", {}), self.lang)
+        if s:
+            self.cv.heading(LBL["summary"][self.lang])
+            self.cv.para(flat(s, self.lang))
+        self.cv.heading(LBL["interests"][self.lang])
+        self.cv.para(SEP[self.lang].join(t(DATA["interests"], self.lang)))
 
-    # publications
-    cv.heading(LBL["journal"][lang])
-    n = len(DATA["journal_articles"])
-    for i, a in enumerate(DATA["journal_articles"]):
-        p = cv.numbered(n - i)
+    def stats_and_highlights(self):
+        """中国教职版: auto-computed overview plus representative works."""
+        cv = self.cv
+        arts = DATA["journal_articles"]
+        lead = [a for a in arts if t(self.pj.get(a["id"], {}).get("role", ""), "zh") in ("第一作者", "通讯作者", "独立作者")]
+        top = [a for a in arts if "一区" in self.pj.get(a["id"], {}).get("metrics", "")]
+        pi = [g for g in DATA["grants"] if t(g["role"], "zh") == "项目负责人"]
+        sub = [g for g in DATA["grants"] if g not in pi]
+        talks = sum(len(y["items"]) for y in DATA["presentations"])
+        cv.heading(LBL["stats"]["zh"])
+        for line in (
+            f"期刊论文 {len(arts)} 篇，其中第一/通讯/独立作者 {len(lead)} 篇，中科院一区 {len(top)} 篇；审稿中论文 {len(DATA['under_review'])} 篇。",
+            f"主持科研项目 {len(pi)} 项（含日本学术振兴会项目 2 项），担任子课题负责人/研究分担者 {len(sub)} 项（含国家社科基金重大项目子课题）。",
+            f"国内外学术报告 {talks} 次；公开能源系统模型与代码 {len(DATA['code'])} 套（PyPSA / PLEXOS）。",
+        ):
+            cv.bullet(line)
+        reps = [i for i in self.priv.get("representative", []) if i in by_id(arts)]
+        if reps:
+            cv.heading(LBL["highlights"]["zh"])
+            idx = by_id(arts)
+            for n, rid in enumerate(reps, 1):
+                self.article(idx[rid], n)
+
+    def experience(self):
+        lang = self.lang
+        entries = [(e["period"], e[lang]) for e in DATA["experience"] if e.get(lang)]
+        if lang == "en":
+            entries += [(e["period"], e["en"]) for e in self.priv.get("experience_extra_en", [])]
+        self.cv.heading(LBL["experience"][lang]); self.cv.rows(entries)
+        self.cv.heading(LBL["education"][lang]); self.cv.rows([(e["period"], e[lang]) for e in DATA["education"]])
+        if not self.recent:
+            self.cv.heading(LBL["visiting"][lang]); self.cv.rows([(e["period"], e[lang]) for e in DATA["visiting"]])
+
+    def grants_section(self):
+        lang, entries = self.lang, []
+        for g in self.grants():
+            extra = self.pg.get(g["id"], {})
+            lines = [(g["title"], "bold")]
+            note = t(g.get("title_note", ""), lang)
+            if note:
+                lines.append(((f"（{note}）" if lang != "en" else f"({note})"), "meta"))
+            meta = f"{t(g['role'], lang)} · {t(g['funder'], lang)}"
+            if extra.get("amount"):
+                meta += f" · {LBL['amount'][lang]}: {t(extra['amount'], lang)}"
+            if lang == "zh" and extra.get("equiv"):
+                meta += f"（{extra['equiv']}）"
+            lines.append((meta, "meta"))
+            entries.append((g["period"], lines))
+        self.cv.heading(LBL["grants"][lang])
+        self.cv.rows(entries, period_w=2.4)
+
+    def article(self, a, n):
+        cv, lang = self.cv, self.lang
+        p = cv.hanging(f"[{n}]", 0.8)
         cv.rich(p, f"{a['authors']} ({a['year']}). {a['title']}. ")
         cv.run(p, a["venue"], italic=True)
         cv.run(p, ".")
         if a.get("doi"):
             cv.run(p, f" doi:{a['doi']}", size=cv.f["size"] - 1, color=ACCENT)
-        extra = pj.get(a["id"], {})
+        extra = self.pj.get(a["id"], {})
         notes = [t(extra["role"], lang)] if extra.get("role") else []
         if lang == "zh" and extra.get("metrics"):
             notes.append(extra["metrics"])
+        if lang == "ja" and extra.get("metrics"):
+            notes.append(re.sub(r",?\s*中科院.区|中文核心", "", extra["metrics"]).strip(", "))
+        notes = [x for x in notes if x]
         if notes:
-            cv.run(p, ("（" + "，".join(notes) + "）") if lang == "zh" else f" ({'; '.join(notes)})",
-                   color=RGBColor(0x55, 0x55, 0x55))
+            cv.run(p, ("（" + COMMA[lang].join(notes) + "）") if lang != "en" else f" ({'; '.join(notes)})", color=GREY)
 
-    cv.heading(LBL["review"][lang])
-    for a in DATA["under_review"]:
-        journal = pr.get(a["id"], {}).get("journal")
-        tail = f", {LBL['submitted'][lang]} *{journal}*" if journal and lang == "en" else (
-            f"，{LBL['submitted'][lang]} *{journal}*" if journal else "")
-        cv.bullet(f"{a['authors']} {a['title']}{tail}.")
+    def publications(self):
+        cv, lang = self.cv, self.lang
+        arts = self.articles()
+        cv.heading(LBL["journal"][lang])
+        for i, a in enumerate(arts):
+            self.article(a, len(arts) - i)
+        cv.heading(LBL["review"][lang])
+        for a in DATA["under_review"]:
+            j = self.pr.get(a["id"], {}).get("journal")
+            tail = ""
+            if j:
+                tail = {"zh": f"，投稿至 *{j}*", "en": f", submitted to *{j}*", "ja": f"（投稿先：*{j}*）"}[lang]
+            cv.bullet(f"{a['authors']} {a['title']}{tail}.")
+        if self.recent:
+            return
+        cv.heading(LBL["working"][lang])
+        for a in DATA["working_papers"]:
+            cv.bullet(f"{a['authors']} {a['title']}.")
+        if DATA.get("books"):
+            cv.heading(LBL["books"][lang])
+            for b in DATA["books"]:
+                cv.bullet(b["text"])
+        if self.priv.get("thesis"):
+            cv.heading(LBL["thesis"][lang])
+            th = self.priv["thesis"]
+            cv.para(f"*{th['title']}*. {LBL['thesis_uni'][lang]}, {th['year']}.")
 
-    cv.heading(LBL["working"][lang])
-    for a in DATA["working_papers"]:
-        cv.bullet(f"{a['authors']} {a['title']}.")
-    if DATA.get("books"):
-        cv.heading(LBL["books"][lang])
-        for b in DATA["books"]:
-            cv.bullet(b["text"])
+    def talks_section(self):
+        cv = self.cv
+        cv.heading(LBL["talks"][self.lang])
+        for y in self.talks():
+            q = cv.para()
+            q.paragraph_format.space_before = Pt(3)
+            q.paragraph_format.keep_with_next = True
+            cv.run(q, str(y["year"]), bold=True, color=ACCENT)
+            for item in y["items"]:
+                cv.bullet(item)
 
-    if priv.get("thesis"):
-        cv.heading(LBL["thesis"][lang])
-        cv.para(f"*{priv['thesis']['title']}*. Kyoto University, {priv['thesis']['year']}.")
+    def tail(self):
+        cv, lang = self.cv, self.lang
+        cv.heading(LBL["code"][lang])
+        for c in DATA["code"]:
+            cv.bullet(f"**{c['name']}** ({c['tool']}) — {t(c['text'], lang)} {c['url']}")
+        cv.heading(LBL["teaching"][lang])
+        cv.rows([(t(b["place"], lang), SEP[lang].join(t(b["items"], lang))) for b in DATA["teaching"]])
+        if not self.recent:
+            cv.heading(LBL["honors"][lang])
+            for x in t(DATA["honors"], lang):
+                cv.bullet(x)
+        cv.heading(LBL["service"][lang])
+        for x in t(DATA["service"], lang):
+            cv.bullet(x)
 
-    # talks
-    cv.heading(LBL["talks"][lang])
-    for y in DATA["presentations"]:
-        q = cv.para()
-        q.paragraph_format.space_before = Pt(3)
-        q.paragraph_format.keep_with_next = True
-        cv.run(q, str(y["year"]), bold=True, color=ACCENT)
-        for item in y["items"]:
-            cv.bullet(item)
-
-    # code
-    cv.heading(LBL["code"][lang])
-    for c in DATA["code"]:
-        cv.bullet(f"**{c['name']}** ({c['tool']}) — {t(c['text'], lang)} {c['url']}")
-
-    # teaching / honours / service
-    cv.heading(LBL["teaching"][lang])
-    cv.rows([(t(b["place"], lang), "；".join(t(b["items"], lang)) if lang == "zh" else "; ".join(t(b["items"], lang)))
-             for b in DATA["teaching"]])
-    cv.heading(LBL["honors"][lang])
-    for x in t(DATA["honors"], lang):
-        cv.bullet(x)
-    cv.heading(LBL["service"][lang])
-    for x in t(DATA["service"], lang):
-        cv.bullet(x)
-    return cv
+    def build(self) -> CV:
+        self.header()
+        self.profile()
+        if self.v == "cn":
+            self.stats_and_highlights()
+        self.experience()
+        self.grants_section()
+        self.publications()
+        self.talks_section()
+        self.tail()
+        return self.cv
 
 
 # ------------------------------------------------------------------ PDF via Word
 def to_pdf(docx_paths: list[Path]):
     lines = ["$w = New-Object -ComObject Word.Application", "$w.Visible = $false"]
     for d in docx_paths:
-        pdf = d.with_suffix(".pdf")
         lines += [f"$d = $w.Documents.Open('{d}', $false, $true)",
-                  f"$d.SaveAs([ref]'{pdf}', [ref]17)", "$d.Close($false)"]
+                  f"$d.SaveAs([ref]'{d.with_suffix('.pdf')}', [ref]17)", "$d.Close($false)"]
     lines.append("$w.Quit()")
     subprocess.run(["powershell", "-NoProfile", "-Command", "; ".join(lines)], check=True)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--lang", choices=["zh", "en"], action="append")
+    ap.add_argument("--variant", choices=list(VARIANTS), action="append")
+    ap.add_argument("--lang", choices=["zh", "en", "ja"], action="append")
     ap.add_argument("--private", type=Path, default=DEFAULT_PRIVATE)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--no-pdf", action="store_true")
@@ -350,19 +429,21 @@ def main():
     if args.private.exists():
         priv = yaml.safe_load(args.private.read_text(encoding="utf-8")) or {}
     else:
-        print(f"note: {args.private} not found — building CV from public data only")
+        print(f"note: {args.private} not found — building from public data only")
 
-    stamp = date.today().strftime("%Y%m%d")
+    stamp = TODAY.strftime("%Y%m%d")
     made = []
-    for lang in args.lang or ["zh", "en"]:
-        path = out / f"CV_ZhangTuo_{lang}_{stamp}.docx"
-        build(lang, priv).save(path)
-        made.append(path)
-        print("wrote", path)
-    if not args.no_pdf:
+    for variant in args.variant or list(VARIANTS):
+        for lang in VARIANTS[variant]:
+            if args.lang and lang not in args.lang:
+                continue
+            path = out / f"CV_ZhangTuo_{variant}_{lang}_{stamp}.docx"
+            Builder(variant, lang, priv).build().doc.save(path)
+            made.append(path)
+            print("wrote", path.name)
+    if made and not args.no_pdf:
         to_pdf(made)
-        for m in made:
-            print("wrote", m.with_suffix(".pdf"))
+        print(f"converted {len(made)} file(s) to PDF")
 
 
 if __name__ == "__main__":

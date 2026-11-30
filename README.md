@@ -26,10 +26,18 @@ Do not edit the generated `index.html` files by hand — they are overwritten by
 ## CV (Word + PDF) from the same data
 
 ```bash
-python build_cv.py            # Chinese + English CV, Word and PDF (PDF needs MS Word)
-python build_cv.py --lang zh  # Chinese only
-python build_cv.py --no-pdf   # Word only
+python build_cv.py                           # every variant, Word and PDF (PDF needs MS Word)
+python build_cv.py --variant cn              # one variant
+python build_cv.py --variant recent --lang en
+python build_cv.py --no-pdf                  # Word only
 ```
+
+| Variant | Languages | Content |
+|---|---|---|
+| `full` | zh, en | complete academic CV |
+| `cn` | zh | 中国教职版: adds auto-computed 成果概况 and 代表性成果 (`representative` in private.yaml) |
+| `recent` | zh, en | last five years only (papers, grants, talks); no working papers / honours |
+| `ja` | ja | 研究者履歴書・業績一覧 |
 
 - Public data comes from `content/site.yaml` (same as the website).
 - CV-only details (grant amounts, journal metrics, author roles, target journals of papers
