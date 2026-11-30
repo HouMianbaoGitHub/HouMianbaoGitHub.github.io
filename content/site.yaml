@@ -120,71 +120,86 @@ research_themes:
 # Publications (bibliographic text is identical in all languages)
 # ---------------------------------------------------------------------
 journal_articles:
-  - authors: "Zhang, T., & Kobashi, T."
+  - id: energies2026
+    authors: "Zhang, T., & Kobashi, T."
     year: 2026
     title: "Electric-vehicle flexibility and hydrogen storage in renewable capacity planning for an export-oriented municipality"
     venue: "Energies, 19(22), 5630"
     doi: "10.3390/en19225630"
     tags: [Open access]
-  - authors: "Kobashi, T., Chandra Mouli, G. R., Liu, J., Chang, S., Harper, C. D., Zhou, R., Dewi, R. G., Siagian, U. W. R., Kang, J., Patankar, P. P., Rather, Z. H., Say, K., Zhang, T., Liu, Y., Tanaka, K., Ciais, P., & Kammen, D. M."
+  - id: adapen2026
+    authors: "Kobashi, T., Chandra Mouli, G. R., Liu, J., Chang, S., Harper, C. D., Zhou, R., Dewi, R. G., Siagian, U. W. R., Kang, J., Patankar, P. P., Rather, Z. H., Say, K., Zhang, T., Liu, Y., Tanaka, K., Ciais, P., & Kammen, D. M."
     year: 2026
     title: "SolarEV Cities for deep urban decarbonization: A critical review of integration gaps and transition pathways"
     venue: "Advances in Applied Energy, 24, 100314"
     doi: "10.1016/j.adapen.2026.100314"
     tags: [Review, Open access]
-  - authors: "Zhang, T."
+  - id: pfpp2026
+    authors: "Zhang, T."
     year: 2026
     title: "Electricity retail deregulation and household prices: Lessons from Japan's experience"
     venue: "財政と公共政策 (Public Finance and Public Policy), 48(2), No. 80"
     tags: [Special issue]
-  - authors: "Kobashi, T., Xiao, J., & Zhang, T."
+  - id: scs2025
+    authors: "Kobashi, T., Xiao, J., & Zhang, T."
     year: 2025
     title: "Enabling maximum decarbonization from districts in Kyoto through rooftop PVs by integrating with EVs as battery"
     venue: "Sustainable Cities and Society, 131, 106717"
     doi: "10.1016/j.scs.2025.106717"
-  - authors: "Zhang, T., & Tang, M."
+  - id: eneco2024
+    authors: "Zhang, T., & Tang, M."
     year: 2024
     title: "Solar surge and cost shifts: Heterogeneous effects of redistribution in the electricity bills in Japan"
     venue: "Energy Economics, 137, 107806"
     doi: "10.1016/j.eneco.2024.107806"
-  - authors: "Guo, Y., Zhang, T.*, & Li, R."
+  - id: land2022
+    authors: "Guo, Y., Zhang, T.*, & Li, R."
     year: 2022
     title: "Priority to self-interest? Economic development? Or ecological coordination? The turnover of local officials and environmental governance in China"
     venue: "Land, 12(1), 91"
     doi: "10.3390/land12010091"
     tags: [Corresponding author]
-  - authors: "Zhang, T., Yang, X., Wang, D., & Ma, J."
+  - id: eaer2022
+    authors: "Zhang, T., Yang, X., Wang, D., & Ma, J."
     year: 2022
     title: "The unbalanced recoveries among cities: The roles of economic institution in unlocking the economy after the first COVID-19 pandemic peak in China"
     venue: "East Asian Economic Review, 6"
-  - authors: "Zhang, T., & Tang, M."
+  - id: ijerph2021
+    authors: "Zhang, T., & Tang, M."
     year: 2021
     title: "The impact of the COVID-19 pandemic on ambient air quality in China: A quasi-difference-in-difference approach"
     venue: "International Journal of Environmental Research and Public Health, 18(7), 3404"
     doi: "10.3390/ijerph18073404"
-  - authors: "Zhang, T., & Xie, L."
+  - id: jclepro2020
+    authors: "Zhang, T., & Xie, L."
     year: 2020
     title: "The protected polluters: Empirical evidence from the national environmental information disclosure program in China"
     venue: "Journal of Cleaner Production, 258, 120343"
     doi: "10.1016/j.jclepro.2020.120343"
-  - authors: "Xie, L., Wang, T., & Zhang, T."
+  - id: emft2018
+    authors: "Xie, L., Wang, T., & Zhang, T."
     year: 2018
     title: "Factors affecting the intensity of industrial carbon emissions: Empirical evidence from Chinese heterogeneous subindustries"
     venue: "Emerging Markets Finance and Trade"
     doi: "10.1080/1540496X.2018.1541792"
-  - authors: "谢合亮, 张砣"
+  - id: tjyjc2017
+    authors: "谢合亮, 张砣"
     year: 2017
     title: "卡尔曼滤波在高频金融时间序列模型预测中的应用"
     venue: "统计与决策, (13), 82–84"
 
 under_review:
-  - authors: "Zhang, T., & Kobashi, T."
+  - id: multitimescale
+    authors: "Zhang, T., & Kobashi, T."
     title: "Complementary multi-timescale flexibility: Co-optimizing smart EV charging and hydrogen storage for grid decarbonization in Japan's Tohoku region"
-  - authors: "Zhang, T., Xi, J., & Tang, M."
+  - id: retail-margin
+    authors: "Zhang, T., Xi, J., & Tang, M."
     title: "Retail competition and margin compression: Evidence from Japan's residential electricity market"
-  - authors: "Zhang, T., & Tang, M."
+  - id: jingjinji
+    authors: "Zhang, T., & Tang, M."
     title: "Pollution spillover or carbon leakage? A spatial difference-in-differences analysis of the Jing-Jin-Ji air pollution mitigation policy in China"
-  - authors: "Zhang, T., & Sasanuma, K."
+  - id: shared-ev
+    authors: "Zhang, T., & Sasanuma, K."
     title: "Optimal spatio-temporal allocation of shared electric vehicles in urban microgrids: A coupled queueing and network-constrained incentive mechanism"
 
 working_papers:
@@ -204,30 +219,36 @@ books:
 # Grants
 # ---------------------------------------------------------------------
 grants:
-  - period: "2025–2027"
+  - id: jsps-c-2025
+    period: "2025–2027"
     title: "Enhancing Japan's balancing market flexibility through sector coupling: A focus on PV–EV integration"
     role: {en: "Principal Investigator", zh: "项目负责人", ja: "研究代表者"}
     funder: {en: "JSPS Grant-in-Aid for Scientific Research (C), 25K15551", zh: "日本学术振兴会 基盘研究（C），25K15551", ja: "科研費 基盤研究（C）25K15551"}
-  - period: "2024–2031"
+  - id: frei-h2
+    period: "2024–2031"
     title: "カーボンニュートラルを実現する水素エネルギーネットワークの研究開発"
     title_note: {en: "R&D of hydrogen energy networks for carbon neutrality", zh: "碳中和目标下的氢能网络研究与开发", ja: ""}
     role: {en: "Sub-project leader", zh: "子课题负责人", ja: "サブテーマ担当"}
     funder: {en: "Fukushima Institute for Research, Education and Innovation (F-REI)", zh: "福岛国际研究教育机构（F-REI）", ja: "福島国際研究教育機構（F-REI）"}
-  - period: "2022–2025"
+  - id: jsps-a-2022
+    period: "2022–2025"
     title: "再生可能エネルギー市場統合へ向けた電力システム設計～理論的・実証的・国際比較分析"
     title_note: {en: "Power-system design for market integration of renewables: theoretical, empirical and comparative analysis", zh: "面向可再生能源市场整合的电力系统设计：理论、实证与国际比较", ja: ""}
     role: {en: "Co-investigator (PI: Prof. Toru Morotomi)", zh: "子课题负责人（项目负责人：诸富彻 教授）", ja: "研究分担者（研究代表者：諸富徹 教授）"}
     funder: {en: "JSPS Grant-in-Aid for Scientific Research (A), 22H00572", zh: "日本学术振兴会 基盘研究（A），22H00572", ja: "科研費 基盤研究（A）22H00572"}
-  - period: "2022–2024"
+  - id: jsps-wakate-2022
+    period: "2022–2024"
     title: "Renewable penetration, integration costs and the roles of the power grids: A spatial econometric analysis for prefectures in Japan"
     role: {en: "Principal Investigator", zh: "项目负责人", ja: "研究代表者"}
     funder: {en: "JSPS Grant-in-Aid for Early-Career Scientists, 22K13387", zh: "日本学术振兴会 若手研究，22K13387", ja: "科研費 若手研究 22K13387"}
-  - period: "2018–2019"
+  - id: sompo-2018
+    period: "2018–2019"
     title: "電力産業における気候政策ミックスのダイナミックな効率向上：技術革新の誘発の役割"
     title_note: {en: "Dynamic efficiency of climate policy mixes in the power sector: the role of induced innovation", zh: "电力产业气候政策组合的动态效率：技术创新诱发的作用", ja: ""}
     role: {en: "Principal Investigator", zh: "项目负责人", ja: "研究代表者"}
     funder: {en: "Sompo Environment Foundation", zh: "损保日本环境财团", ja: "公益財団法人 損保ジャパン日本興亜環境財団"}
-  - period: "2015–2019"
+  - id: nssf-2015
+    period: "2015–2019"
     title: "国际能源新形势对中国发展与战略环境影响研究"
     title_note: {en: "Impacts of the new international energy landscape on China's development and strategic environment", zh: "", ja: "国際エネルギー情勢の変化が中国の発展と戦略環境に与える影響"}
     role: {en: "Sub-project leader (PI: Prof. Hong Li, Peking University)", zh: "子课题负责人（项目负责人：北京大学 李虹 教授）", ja: "サブテーマ担当（研究代表者：北京大学 李虹 教授）"}

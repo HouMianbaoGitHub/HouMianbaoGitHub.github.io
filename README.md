@@ -23,6 +23,23 @@ Trilingual (English / 中文 / 日本語) static site, served by GitHub Pages.
 
 Do not edit the generated `index.html` files by hand — they are overwritten by `build.py`.
 
+## CV (Word + PDF) from the same data
+
+```bash
+python build_cv.py            # Chinese + English CV, Word and PDF (PDF needs MS Word)
+python build_cv.py --lang zh  # Chinese only
+python build_cv.py --no-pdf   # Word only
+```
+
+- Public data comes from `content/site.yaml` (same as the website).
+- CV-only details (grant amounts, journal metrics, author roles, target journals of papers
+  under review, second e-mail, address) come from `../cv-data/private.yaml`, which lives
+  **outside this public repository** and is matched to entries by their `id`.
+- Output goes to `../cv-data/output/`. The script refuses to write inside this repository.
+
+Typical update: edit `site.yaml` (and `private.yaml` if needed) → `python build.py` →
+`python build_cv.py` → commit and push the website.
+
 ## Layout
 
 ```

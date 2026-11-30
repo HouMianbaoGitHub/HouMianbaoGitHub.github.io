@@ -1,0 +1,6 @@
+# Private CV data and generated CVs must never be published
+private*.yaml
+cv-data/
+*.docx
+*.pdf
+__pycache__/
