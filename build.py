@@ -95,8 +95,10 @@ def sec_about(lang, base):
         bio_html = "\n".join(f"<p>{md(' '.join(b.split()))}</p>" for b in bio.strip().split("\n\n"))
     else:
         bio_html = "\n".join(f"<p>{md(''.join(b.split()))}</p>" for b in bio.strip().split("\n\n"))
-    news = "".join(f'<li><time>{html.escape(n["date"])}</time><span>{md(t(n["text"], lang))}</span></li>'
-                   for n in DATA["news"])
+    def news_item(n):
+        link = f' <a href="{html.escape(n["url"])}">→</a>' if n.get("url") else ""
+        return f'<li><time>{html.escape(n["date"])}</time><span>{md(t(n["text"], lang))}{link}</span></li>'
+    news = "".join(news_item(n) for n in DATA["news"])
     return f"""
 <section id="about" class="hero">
   <img class="portrait" src="{base}{p['photo']}" width="240" height="300" alt="{html.escape(t(p['name'], lang))}">

@@ -62,6 +62,12 @@ interests:
   ja: [電力市場設計, エネルギーシステムモデリング, 再エネ統合と系統柔軟性, 太陽光・EV・水素のセクターカップリング, 低炭素政策評価, 応用計量経済学]
 
 news:
+  - date: "2027-03"
+    text:
+      en: "Upcoming: *ICP Conference 2027 on SolarEV City*, Tohoku University, Sendai, 18–20 March 2027 — I am on the organizing team. Paper submission closes 15 December 2026."
+      zh: "预告：*ICP Conference 2027 on SolarEV City* 将于 2027 年 3 月 18–20 日在东北大学（仙台）举行，本人为会务组成员。论文投稿截止 2026 年 12 月 15 日。"
+      ja: "予告：*ICP Conference 2027 on SolarEV City*（2027年3月18–20日、東北大学・仙台）を運営メンバーとして準備中。論文投稿締切は 2026年12月15日。"
+    url: "https://icp.kankyo.tohoku.ac.jp/icp2027/"
   - date: "2026-11"
     text:
       en: "Paper on *EV flexibility and hydrogen storage for Namie Town* published in *Energies* (open access); model and data are on GitHub."
@@ -365,9 +371,12 @@ visiting:
     ja: "国立台湾大学 第 3 回 百賢アジア研究院サマープログラム"
 
 service:
-  en: ["Organizing Committee, Grand Renewable Energy 2026 International Conference", "Member: JSER, SEEPS, EAAERE, JACEMS"]
-  zh: ["Grand Renewable Energy 2026 国际会议 组织委员会委员", "学会会员：日本能源资源学会（JSER）、环境经济政策学会（SEEPS）、东亚环境与资源经济学会（EAAERE）、中国经济经营学会（JACEMS）"]
-  ja: ["Grand Renewable Energy 2026 国際会議 組織委員", "所属学会：エネルギー・資源学会、環境経済・政策学会、東アジア環境資源経済学会（EAAERE）、中国経済経営学会"]
+  en: ["Organization member, ICP Conference 2027 on SolarEV City (Tohoku University, Sendai, 18–20 March 2027)",
+       "Organizing Committee, Grand Renewable Energy 2026 International Conference", "Member: JSER, SEEPS, EAAERE, JACEMS"]
+  zh: ["第2届 ICP 国际会议（ICP Conference 2027 on SolarEV City，东北大学，2027年3月18–20日）会务组成员",
+       "Grand Renewable Energy 2026 国际会议 组织委员会委员", "学会会员：日本能源资源学会（JSER）、环境经济政策学会（SEEPS）、东亚环境与资源经济学会（EAAERE）、中国经济经营学会（JACEMS）"]
+  ja: ["第2回 ICP 国際会議（ICP Conference 2027 on SolarEV City、東北大学、2027年3月18–20日）運営メンバー",
+       "Grand Renewable Energy 2026 国際会議 組織委員", "所属学会：エネルギー・資源学会、環境経済・政策学会、東アジア環境資源経済学会（EAAERE）、中国経済経営学会"]
 
 honors:
   en: ["Doctoral student support grants, Graduate School of Economics, Kyoto University (2017–2019)", "Asia Future Leaders Scholarship (AFLSP), Bai Xian Asia Institute & Kyoto University (2016)", "Merit Student, Peking University (2015)"]
