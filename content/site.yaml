@@ -1,0 +1,369 @@
+# =====================================================================
+#  Content of the academic homepage. Edit this file, then run:
+#      python build.py
+#  Fields written as {en: ..., zh: ..., ja: ...} are translated;
+#  plain strings are shown identically in all three languages.
+# =====================================================================
+
+languages: [en, zh, ja]
+
+profile:
+  name: {en: "Tuo ZHANG", zh: "张 砣", ja: "張 砣"}
+  name_alt: {en: "张砣 · 張砣", zh: "Tuo ZHANG", ja: "Tuo ZHANG"}
+  position:
+    en: "Assistant Professor"
+    zh: "助理教授"
+    ja: "助教"
+  affiliation:
+    en: "Graduate School of Environmental Studies, Tohoku University, Sendai, Japan"
+    zh: "日本东北大学 环境科学研究科"
+    ja: "東北大学大学院 環境科学研究科"
+  email: "zhang.tuo.b7@tohoku.ac.jp"
+  photo: "assets/photo.jpg"
+  # Fill in the URLs you want shown; empty ones are hidden automatically.
+  links:
+    - {label: "Google Scholar", url: ""}
+    - {label: "ORCID", url: ""}
+    - {label: "researchmap", url: ""}
+    - {label: "ResearchGate", url: ""}
+    - {label: "GitHub", url: "https://github.com/HouMianbaoGitHub"}
+  cv_pdf: ""   # e.g. "assets/CV_ZhangTuo.pdf"; empty = no download button
+
+bio:
+  en: |
+    I am an energy economist working at the interface of electricity-market economics and power-system engineering.
+    My research combines **causal econometrics** (difference-in-differences, spatial econometrics, panel data) with
+    **energy-system optimisation models** (PLEXOS, PyPSA) to study how high shares of renewable energy reshape
+    electricity prices, market design, and the flexibility that a decarbonised grid needs — from rooftop PV and
+    electric vehicles to hydrogen storage and transmission.
+
+    I received my Ph.D. in Economics from Kyoto University and hold degrees in physics, economics, and engineering
+    from Peking University. Before joining Tohoku University in 2024, I was an Assistant Professor in the Research
+    Project on Renewable Energy Economics at Kyoto University.
+  zh: |
+    我是一名能源经济学者，研究处于**电力市场经济学**与**电力系统工程**的交叉地带。我将**计量因果识别**
+    （双重差分、空间计量、面板数据）与**能源系统优化模型**（PLEXOS、PyPSA）结合，研究高比例可再生能源如何
+    重塑电价形成、市场设计，以及低碳电网所需的灵活性资源——从屋顶光伏、电动汽车到氢储能与输电网络。
+
+    我于京都大学获经济学博士学位，并获北京大学物理学、经济学双学士及工程硕士学位。2024 年加入日本东北大学
+    之前，任京都大学经济学研究科再生可能能源经济学讲座助理教授。
+  ja: |
+    電力市場の経済学と電力システム工学の接点を研究するエネルギー経済学者です。**計量経済学による因果推論**
+    （差の差分法、空間計量経済学、パネルデータ）と**エネルギーシステム最適化モデル**（PLEXOS、PyPSA）を組み合わせ、
+    再生可能エネルギーの大量導入が電力価格・市場設計、そして脱炭素化した電力系統に必要な柔軟性
+    （屋根置き太陽光、電気自動車、水素貯蔵、送電網）にどのような影響を与えるかを分析しています。
+
+    京都大学で博士（経済学）を取得し、北京大学で物理学・経済学の学士号および工学修士号を取得しました。
+    2024 年に東北大学に着任する前は、京都大学大学院経済学研究科 再生可能エネルギー経済学講座の助教を務めました。
+
+interests:
+  en: [Electricity market design, Energy-system modelling, Renewable integration & flexibility, EV–PV–hydrogen sector coupling, Low-carbon policy evaluation, Applied econometrics]
+  zh: [电力市场设计, 能源系统建模, 可再生能源整合与系统灵活性, 光伏–电动汽车–氢能部门耦合, 低碳政策评估, 应用计量经济学]
+  ja: [電力市場設計, エネルギーシステムモデリング, 再エネ統合と系統柔軟性, 太陽光・EV・水素のセクターカップリング, 低炭素政策評価, 応用計量経済学]
+
+news:
+  - date: "2026-11"
+    text:
+      en: "Paper on *EV flexibility and hydrogen storage for Namie Town* published in *Energies* (open access); model and data are on GitHub."
+      zh: "浪江町电动汽车灵活性与氢储能容量规划论文发表于 *Energies*（开放获取），模型与数据已在 GitHub 公开。"
+      ja: "浪江町を対象とした EV の柔軟性と水素貯蔵に関する論文が *Energies* に掲載（オープンアクセス）。モデルとデータは GitHub で公開。"
+  - date: "2026-11"
+    text:
+      en: "Talk on *the cost of reducing energy imports in Japan* at PyPSA-meets-Earth LAB 2026 (Pisa, hybrid)."
+      zh: "在 PyPSA-meets-Earth LAB 2026（意大利比萨，线上）报告日本降低能源进口依赖的成本。"
+      ja: "PyPSA-meets-Earth LAB 2026（イタリア・ピサ、オンライン）で日本のエネルギー輸入削減コストについて報告。"
+  - date: "2026-10"
+    text:
+      en: "Guest speaker at Xplore Sendai 2026 (Energy Exemplar) on offshore-wind integration in Tohoku with EV charging and hydrogen storage."
+      zh: "受邀在 Xplore Sendai 2026（Energy Exemplar）报告东北地区海上风电整合：电动汽车智能充电与氢储能协同优化。"
+      ja: "Xplore Sendai 2026（Energy Exemplar）にゲストスピーカーとして登壇。東北地域の洋上風力統合における EV スマート充電と水素貯蔵の協調最適化を報告。"
+  - date: "2026"
+    text:
+      en: "Review article *SolarEV Cities for deep urban decarbonization* published in *Advances in Applied Energy*."
+      zh: "合著综述 *SolarEV Cities for deep urban decarbonization* 发表于 *Advances in Applied Energy*。"
+      ja: "共著レビュー論文 *SolarEV Cities for deep urban decarbonization* が *Advances in Applied Energy* に掲載。"
+  - date: "2025-04"
+    text:
+      en: "New JSPS Grant-in-Aid (C) as PI: balancing-market flexibility through PV–EV sector coupling (2025–2027)."
+      zh: "主持日本学术振兴会基盘研究（C）新项目：基于光伏–电动汽车部门耦合的平衡市场灵活性（2025–2027）。"
+      ja: "科研費 基盤研究（C）に研究代表者として採択：PV–EV セクターカップリングによる需給調整市場の柔軟性向上（2025–2027）。"
+
+research_themes:
+  - title: {en: "Electricity markets & renewable integration", zh: "电力市场与可再生能源整合", ja: "電力市場と再エネ統合"}
+    text:
+      en: "How do rising solar and wind shares change wholesale and retail prices, cost pass-through, and who pays? Econometric evidence from Japan's liberalised power markets."
+      zh: "光伏与风电比例上升如何改变批发与零售电价、成本传导以及成本由谁承担？基于日本电力市场自由化的计量实证。"
+      ja: "太陽光・風力の比率上昇は、卸・小売電力価格、コスト転嫁、そして負担の帰着をどう変えるのか。日本の電力自由化を対象とした実証分析。"
+  - title: {en: "Flexibility & sector coupling", zh: "系统灵活性与部门耦合", ja: "系統柔軟性とセクターカップリング"}
+    text:
+      en: "Capacity-expansion and unit-commitment models (PLEXOS, PyPSA) of Japan and the Tohoku region, co-optimising smart EV charging, batteries, hydrogen storage and transmission under weather uncertainty."
+      zh: "面向日本及东北地区的容量扩展与机组组合模型（PLEXOS、PyPSA），在天气不确定性下协同优化电动汽车智能充电、电池、氢储能与输电网络。"
+      ja: "日本全体および東北地域を対象とした電源拡張・ユニットコミットメントモデル（PLEXOS、PyPSA）により、気象の不確実性の下で EV スマート充電・蓄電池・水素貯蔵・送電網を協調最適化。"
+  - title: {en: "Low-carbon cities & policy evaluation", zh: "低碳城市与政策评估", ja: "低炭素都市と政策評価"}
+    text:
+      en: "Rooftop PV plus EVs as batteries (\"SolarEV City\"), carbon-neutral municipal energy systems such as Namie Town, and causal evaluation of environmental policy."
+      zh: "屋顶光伏与电动汽车储能结合的 “SolarEV City”、浪江町等碳中和城镇能源系统设计，以及环境政策的因果评估。"
+      ja: "屋根置き太陽光と EV を蓄電池として活用する「SolarEV City」、浪江町などのカーボンニュートラルな地域エネルギーシステム設計、環境政策の因果評価。"
+
+# ---------------------------------------------------------------------
+# Publications (bibliographic text is identical in all languages)
+# ---------------------------------------------------------------------
+journal_articles:
+  - authors: "Zhang, T., & Kobashi, T."
+    year: 2026
+    title: "Electric-vehicle flexibility and hydrogen storage in renewable capacity planning for an export-oriented municipality"
+    venue: "Energies, 19(22), 5630"
+    doi: "10.3390/en19225630"
+    tags: [Open access]
+  - authors: "Kobashi, T., Chandra Mouli, G. R., Liu, J., Chang, S., Harper, C. D., Zhou, R., Dewi, R. G., Siagian, U. W. R., Kang, J., Patankar, P. P., Rather, Z. H., Say, K., Zhang, T., Liu, Y., Tanaka, K., Ciais, P., & Kammen, D. M."
+    year: 2026
+    title: "SolarEV Cities for deep urban decarbonization: A critical review of integration gaps and transition pathways"
+    venue: "Advances in Applied Energy, 24, 100314"
+    doi: "10.1016/j.adapen.2026.100314"
+    tags: [Review, Open access]
+  - authors: "Zhang, T."
+    year: 2026
+    title: "Electricity retail deregulation and household prices: Lessons from Japan's experience"
+    venue: "財政と公共政策 (Public Finance and Public Policy), 48(2), No. 80"
+  - authors: "Kobashi, T., Xiao, J., & Zhang, T."
+    year: 2025
+    title: "Enabling maximum decarbonization from districts in Kyoto through rooftop PVs by integrating with EVs as battery"
+    venue: "Sustainable Cities and Society, 131, 106717"
+    doi: "10.1016/j.scs.2025.106717"
+  - authors: "Zhang, T., & Tang, M."
+    year: 2024
+    title: "Solar surge and cost shifts: Heterogeneous effects of redistribution in the electricity bills in Japan"
+    venue: "Energy Economics, 137, 107806"
+    doi: "10.1016/j.eneco.2024.107806"
+  - authors: "Guo, Y., Zhang, T.*, & Li, R."
+    year: 2022
+    title: "Priority to self-interest? Economic development? Or ecological coordination? The turnover of local officials and environmental governance in China"
+    venue: "Land, 12(1), 91"
+    doi: "10.3390/land12010091"
+    tags: [Corresponding author]
+  - authors: "Zhang, T., Yang, X., Wang, D., & Ma, J."
+    year: 2022
+    title: "The unbalanced recoveries among cities: The roles of economic institution in unlocking the economy after the first COVID-19 pandemic peak in China"
+    venue: "East Asian Economic Review, 6"
+  - authors: "Zhang, T., & Tang, M."
+    year: 2021
+    title: "The impact of the COVID-19 pandemic on ambient air quality in China: A quasi-difference-in-difference approach"
+    venue: "International Journal of Environmental Research and Public Health, 18(7), 3404"
+    doi: "10.3390/ijerph18073404"
+  - authors: "Zhang, T., & Xie, L."
+    year: 2020
+    title: "The protected polluters: Empirical evidence from the national environmental information disclosure program in China"
+    venue: "Journal of Cleaner Production, 258, 120343"
+    doi: "10.1016/j.jclepro.2020.120343"
+  - authors: "Xie, L., Wang, T., & Zhang, T."
+    year: 2018
+    title: "Factors affecting the intensity of industrial carbon emissions: Empirical evidence from Chinese heterogeneous subindustries"
+    venue: "Emerging Markets Finance and Trade"
+    doi: "10.1080/1540496X.2018.1541792"
+  - authors: "谢合亮, 张砣"
+    year: 2017
+    title: "卡尔曼滤波在高频金融时间序列模型预测中的应用"
+    venue: "统计与决策, (13), 82–84"
+
+under_review:
+  - authors: "Zhang, T., & Kobashi, T."
+    title: "Complementary multi-timescale flexibility: Co-optimizing smart EV charging and hydrogen storage for grid decarbonization in Japan's Tohoku region"
+  - authors: "Zhang, T., Xi, J., & Tang, M."
+    title: "Retail competition and margin compression: Evidence from Japan's residential electricity market"
+  - authors: "Zhang, T., & Tang, M."
+    title: "Pollution spillover or carbon leakage? A spatial difference-in-differences analysis of the Jing-Jin-Ji air pollution mitigation policy in China"
+  - authors: "Zhang, T., & Sasanuma, K."
+    title: "Optimal spatio-temporal allocation of shared electric vehicles in urban microgrids: A coupled queueing and network-constrained incentive mechanism"
+
+working_papers:
+  - authors: "Zhang, T., & Tang, M."
+    title: "Renewable penetration, market power, and electricity price: Evidence from the electricity price spike in the Japanese wholesale markets"
+  - authors: "Zhang, T."
+    title: "Cost pass-through in the Japanese wholesale power market: An econometric analysis"
+  - authors: "Zhang, T."
+    title: "Does political connection affect corporate environmental investments? The mediating role of formal finance"
+  - authors: "Zhang, T., & Xiong, Z."
+    title: "State ownership and environmental performance revisited: Evidence from the \"state advances, private retreats\" trend in China"
+
+books:
+  - text: "李虹 等 (2017). 《中国资源型城市创新指数：各地级市创新能力评价 2017》. 商务印书馆. ISBN 978-7-100-14686-9（参编）"
+
+# ---------------------------------------------------------------------
+# Grants
+# ---------------------------------------------------------------------
+grants:
+  - period: "2025–2027"
+    title: "Enhancing Japan's balancing market flexibility through sector coupling: A focus on PV–EV integration"
+    role: {en: "Principal Investigator", zh: "项目负责人", ja: "研究代表者"}
+    funder: {en: "JSPS Grant-in-Aid for Scientific Research (C), 25K15551", zh: "日本学术振兴会 基盘研究（C），25K15551", ja: "科研費 基盤研究（C）25K15551"}
+  - period: "2024–2031"
+    title: "カーボンニュートラルを実現する水素エネルギーネットワークの研究開発"
+    title_note: {en: "R&D of hydrogen energy networks for carbon neutrality", zh: "碳中和目标下的氢能网络研究与开发", ja: ""}
+    role: {en: "Sub-project leader", zh: "子课题负责人", ja: "サブテーマ担当"}
+    funder: {en: "Fukushima Institute for Research, Education and Innovation (F-REI)", zh: "福岛国际研究教育机构（F-REI）", ja: "福島国際研究教育機構（F-REI）"}
+  - period: "2022–2025"
+    title: "再生可能エネルギー市場統合へ向けた電力システム設計～理論的・実証的・国際比較分析"
+    title_note: {en: "Power-system design for market integration of renewables: theoretical, empirical and comparative analysis", zh: "面向可再生能源市场整合的电力系统设计：理论、实证与国际比较", ja: ""}
+    role: {en: "Co-investigator (PI: Prof. Toru Morotomi)", zh: "子课题负责人（项目负责人：诸富彻 教授）", ja: "研究分担者（研究代表者：諸富徹 教授）"}
+    funder: {en: "JSPS Grant-in-Aid for Scientific Research (A), 22H00572", zh: "日本学术振兴会 基盘研究（A），22H00572", ja: "科研費 基盤研究（A）22H00572"}
+  - period: "2022–2024"
+    title: "Renewable penetration, integration costs and the roles of the power grids: A spatial econometric analysis for prefectures in Japan"
+    role: {en: "Principal Investigator", zh: "项目负责人", ja: "研究代表者"}
+    funder: {en: "JSPS Grant-in-Aid for Early-Career Scientists, 22K13387", zh: "日本学术振兴会 若手研究，22K13387", ja: "科研費 若手研究 22K13387"}
+  - period: "2018–2019"
+    title: "電力産業における気候政策ミックスのダイナミックな効率向上：技術革新の誘発の役割"
+    title_note: {en: "Dynamic efficiency of climate policy mixes in the power sector: the role of induced innovation", zh: "电力产业气候政策组合的动态效率：技术创新诱发的作用", ja: ""}
+    role: {en: "Principal Investigator", zh: "项目负责人", ja: "研究代表者"}
+    funder: {en: "Sompo Environment Foundation", zh: "损保日本环境财团", ja: "公益財団法人 損保ジャパン日本興亜環境財団"}
+  - period: "2015–2019"
+    title: "国际能源新形势对中国发展与战略环境影响研究"
+    title_note: {en: "Impacts of the new international energy landscape on China's development and strategic environment", zh: "", ja: "国際エネルギー情勢の変化が中国の発展と戦略環境に与える影響"}
+    role: {en: "Sub-project leader (PI: Prof. Hong Li, Peking University)", zh: "子课题负责人（项目负责人：北京大学 李虹 教授）", ja: "サブテーマ担当（研究代表者：北京大学 李虹 教授）"}
+    funder: {en: "National Social Science Fund of China, Major Project 15ZDA059", zh: "国家社会科学基金重大项目，15ZDA059", ja: "中国国家社会科学基金 重大プロジェクト 15ZDA059"}
+
+# ---------------------------------------------------------------------
+# Presentations (original-language titles; newest first)
+# ---------------------------------------------------------------------
+presentations:
+  - year: 2026
+    items:
+      - "**Zhang, T.** The cost of reducing energy imports in Japan. *PyPSA-meets-Earth LAB 2026*, Pisa, Italy (online), 6 Nov 2026."
+      - "**Zhang, T.** Multi-timescale flexibility for large-scale offshore wind integration in Tohoku: Co-optimizing smart EV charging and hydrogen storage. *Xplore Sendai 2026* (Energy Exemplar), Sendai, 8 Oct 2026. Guest speaker."
+      - "Parinderati, R., **Zhang, T.**, et al. Intermunicipal power exchange and system optimization of SolarEV City in Japan: Kyushu case. *18th International Conference on Applied Energy (ICAE2026)*, Jeju Island, Korea, 22–26 Sep 2026."
+      - "Sasanuma, K., **Zhang, T.**, & Hibiki, A. Optimal EV fleet allocation in urban microgrids: A coupled queueing and network-constrained incentive mechanism. *Sophia–Tohoku Workshop*, Sendai, 18 Mar 2026."
+      - "**Zhang, T.**, & Kobashi, T. Designing a carbon-neutral multi-energy system for Namie Town integrating renewables, EVs, and hydrogen. *ICP Research Meeting 2026*, Tohoku University, 18 Feb 2026."
+  - year: 2025
+    items:
+      - "**Zhang, T.**, & Kobashi, T. Mitigating renewable curtailment in Tohoku 2030: Hydrogen and electric vehicle flexibility for Japan's energy transition. *International Conference on Applied Energy (ICAE)*, Bangkok."
+      - "**Zhang, T.** Design and simulation of a future carbon-neutral urban energy system in Namie Town: Integrating renewable energy, electric vehicles, and hydrogen. *41st Conference on Energy Systems, Economics and Environment (JSER)*, University of Tokyo."
+      - "**Zhang, T.** Hybrid energy storage co-optimization for high-renewable systems: Synergistic integration of hydrogen and electric vehicles. *ICP Conference*, Sendai. Invited."
+  - year: 2024
+    items:
+      - "**Zhang, T.** Higher stakes, lower gains: Analyzing the revenue cannibalization effect of renewable energies in the electricity market with the PyPSA-Japan2050 model. *SEEPS Annual Conference 2024*, Kansai University."
+  - year: 2023
+    items:
+      - "**張砣**. 日本電力小売全面自由化が小売価格に与える影響に関する実証研究. *環境経済・政策学会 2023年大会*, 東海大学."
+      - "**Zhang, T.** An empirical study on the competitive bidding strategies of traditional power suppliers under the integration of renewable energy. *AAERE Congress 2023*, Waseda University."
+      - "**張砣**. 電力小売全面自由化が小売価格に与える影響に関する実証研究. *再エネ講座 第7回公開研究会（科研費基盤A成果報告会）*, 京都."
+      - "**張砣**. 日本の電力市場における価格転嫁に関する計量分析. *科研費プロジェクト第5回研究会*, 京都."
+  - year: 2022
+    items:
+      - "**張砣**. LNG価格高騰時代における電力系統の柔軟性：シミュレーション分析. *第3回 京都大学再エネ講座シンポジウム*, 東京. Invited."
+      - "**張砣**. 日本卸電力市場における価格高騰：定型化された事実と潜在的な理由. *太陽光発電協会・京都大学共催シンポジウム*, 京都. Invited."
+      - "**Zhang, T.** Renewable penetration, market power, and electricity price: The case of the electricity price spike in the Japanese wholesale markets. *SEEPS Annual Conference 2022*, online."
+      - "**Zhang, T.** High LNG price and power system flexibility: Scenario analysis on the Japanese power system through the PyPSA-Japan model. *Grand Renewable Energy 2022*, online."
+  - year: 2021
+    items:
+      - "**張砣**. The agent-based electricity system modeling and its potential for policy assessment on the Japanese power markets. *第2回 京都大学再エネ講座シンポジウム*, online. Invited."
+      - "**Zhang, T.**, Guo, Y., & Li, Y. Pollution spillover or carbon leakage? A spatial difference-in-differences analysis of the Jing-Jin-Ji air pollution mitigation policy in China. *SEEPS Annual Conference 2021*, online."
+  - year: "2016–2019"
+    items:
+      - "**Zhang, T.** Protected polluters with political connections: Failure of environmental information disclosure program in China. *8th EAAERE Congress*, Peking University, 2019."
+      - "**Zhang, T.** Does political connection affect corporate environmental investments? *JACEMS Spring Meeting 2019*, Tokyo University of Foreign Studies."
+      - "**张砣**, 熊振兴. 产权与环境表现关系的再检讨：来自中国“国进民退”趋势的证据. *第十九届中国经济学年会*, 南开大学, 2018."
+      - "**张砣**, 杨小军. 企业家的政治关联影响私营企业的环保投资吗？正式金融的中介作用. *第十八届中国经济学年会*, 中山大学, 2018."
+      - "**张砣**. 环境政策与企业动机——基于电力行业的实证研究. *第八届中国能源经济与管理学术年会*, 中国人民大学, 2017."
+      - "**Zhang, T.** Induced technological change and the environment. *Joint Seminar on Asia Economy and Management*, Kyungpook National University, Daegu, 2017."
+      - "**Zhang, T.**, & Li, H. China's overseas investment potential, risk and energy cooperation under the Belt and Road Initiative. *Singapore–China Energy Forum 2016*, National University of Singapore."
+
+# ---------------------------------------------------------------------
+# Open code & models
+# ---------------------------------------------------------------------
+code:
+  - name: "namie-ev-hydrogen-cooptimization"
+    url: "https://github.com/HouMianbaoGitHub/namie-ev-hydrogen-cooptimization"
+    tool: "PyPSA"
+    text:
+      en: "Model, inputs and results behind the *Energies* (2026) paper: EV–hydrogen capacity planning of Namie Town, Fukushima (2025–2050). Code MIT, data CC BY 4.0."
+      zh: "福岛县浪江町电动汽车–氢能容量规划（2025–2050）的模型、输入数据与结果。代码 MIT，数据 CC BY 4.0。"
+      ja: "福島県浪江町における EV・水素の容量計画（2025–2050）のモデル・入力データ・結果。コードは MIT、データは CC BY 4.0。"
+  - name: "tohoku-grid-stochastic-model"
+    url: "https://github.com/HouMianbaoGitHub/tohoku-grid-stochastic-model"
+    tool: "PLEXOS"
+    text:
+      en: "Two-stage stochastic capacity expansion of the Tohoku grid (31 nodes, 2030–2045) under three weather regimes: how smart EV charging and hydrogen storage share flexibility duties."
+      zh: "东北电网两阶段随机容量扩展模型（31 节点，2030–2045，三种天气情景）：电动汽车智能充电与氢储能如何分担灵活性需求。"
+      ja: "東北電力系統の 2 段階確率的電源拡張モデル（31 ノード、2030–2045、3 つの気象レジーム）。EV スマート充電と水素貯蔵の柔軟性の役割分担を分析。"
+  - name: "AMESjp"
+    url: "https://github.com/HouMianbaoGitHub/AMESjp"
+    tool: "Agent-based"
+    text:
+      en: "Agent-based simulation of Japan's wholesale power market, developed in the Renewable Energy Economics project at Kyoto University."
+      zh: "日本电力批发市场的多主体仿真模型，开发于京都大学可再生能源经济学讲座。"
+      ja: "日本の卸電力市場のエージェントベースシミュレーション。京都大学 再生可能エネルギー経済学講座で開発。"
+
+# ---------------------------------------------------------------------
+# Teaching
+# ---------------------------------------------------------------------
+teaching:
+  - place: {en: "Tohoku University", zh: "日本东北大学", ja: "東北大学"}
+    items:
+      en: ["Introduction to Environmental Studies (in English)", "Seminar on Environmental Studies", "Practicum on Environmental Studies"]
+      zh: ["环境学导论（英文授课）", "环境学研讨课", "环境学实践课"]
+      ja: ["環境学入門（英語）", "環境科学演習", "環境科学実習"]
+  - place: {en: "Kyoto University", zh: "京都大学", ja: "京都大学"}
+    items:
+      en: ["Environmental Economics (in English)", "Seminar on Environmental Economics"]
+      zh: ["环境经济学（英文授课）", "环境经济学研讨课"]
+      ja: ["環境経済学（英語）", "環境経済学演習"]
+
+# ---------------------------------------------------------------------
+# CV (experience / education / visiting / service)
+# ---------------------------------------------------------------------
+experience:
+  - period: "2024.06 –"
+    en: "Assistant Professor, Graduate School of Environmental Studies, Tohoku University"
+    zh: "日本东北大学 环境科学研究科 助理教授"
+    ja: "東北大学大学院 環境科学研究科 助教"
+  - period: "2021.04 – 2024.05"
+    en: "Assistant Professor, Graduate School of Economics (Research Project on Renewable Energy Economics), Kyoto University"
+    zh: "京都大学 经济学研究科（再生可能能源经济学讲座） 助理教授"
+    ja: "京都大学大学院 経済学研究科 再生可能エネルギー経済学講座 助教"
+  - period: "2019.10 – 2021.03"
+    en: "Junior Researcher, Graduate School of Economics, Kyoto University"
+    zh: "京都大学 经济学研究科 初级研究员"
+    ja: "京都大学大学院 経済学研究科 研究員"
+  - period: "2011.09 – 2014.07"
+    zh: "毕马威华振会计师事务所 北京分所 助理审计经理"
+
+education:
+  - period: "2016 – 2021"
+    en: "Ph.D. in Economics, Kyoto University (advisor: Prof. Toru Morotomi)"
+    zh: "京都大学 经济学研究科 经济学博士（导师：诸富彻 教授）"
+    ja: "京都大学大学院 経済学研究科 博士（経済学）（指導教員：諸富徹 教授）"
+  - period: "2014 – 2016"
+    en: "M.Eng., Department of Innovation and Venture Capital Management, Peking University"
+    zh: "北京大学 创新与创业投资管理系 工程硕士"
+    ja: "北京大学 工学修士（イノベーション・ベンチャー投資管理）"
+  - period: "2008 – 2010"
+    en: "B.A. in Economics, National School of Development (CCER), Peking University"
+    zh: "北京大学 国家发展研究院（中国经济研究中心） 经济学学士"
+    ja: "北京大学 国家発展研究院（中国経済研究センター） 学士（経済学）"
+  - period: "2005 – 2010"
+    en: "B.Sc. in Physics, School of Physics, Peking University"
+    zh: "北京大学 物理学院 物理学学士"
+    ja: "北京大学 物理学院 学士（物理学）"
+
+visiting:
+  - period: "2018.10 – 2018.12"
+    en: "Visiting Scholar, Radboud University, Nijmegen, the Netherlands (host: Prof. Jean-François Mercure); Kyoto University Overseas Challenge Program"
+    zh: "荷兰拉德堡大学（奈梅亨）访问学者（接收教授：Jean-François Mercure）；京都大学海外挑战资助项目"
+    ja: "ラドバウド大学（オランダ・ナイメーヘン）客員研究員（受入教員：Jean-François Mercure 教授）；京都大学 海外チャレンジプログラム"
+  - period: "2018.02"
+    en: "Field research, Kyungpook National University and Daegu Metropolitan City, Korea (Kyoto University East Asia program)"
+    zh: "韩国庆北大学、大邱广域市实地调研（京都大学东亚实地调研项目）"
+    ja: "韓国・慶北大学校および大邱広域市での現地調査（京都大学 東アジア現地調査プログラム）"
+  - period: "2017.07 – 2017.08"
+    en: "3rd BXAI Summer Program, National Taiwan University"
+    zh: "台湾大学–百贤亚洲研究院 第三届百贤暑期项目"
+    ja: "国立台湾大学 第 3 回 百賢アジア研究院サマープログラム"
+
+service:
+  en: ["Organizing Committee, Grand Renewable Energy 2026 International Conference", "Member: JSER, SEEPS, EAAERE, JACEMS"]
+  zh: ["Grand Renewable Energy 2026 国际会议 组织委员会委员", "学会会员：日本能源资源学会（JSER）、环境经济政策学会（SEEPS）、东亚环境与资源经济学会（EAAERE）、中国经济经营学会（JACEMS）"]
+  ja: ["Grand Renewable Energy 2026 国際会議 組織委員", "所属学会：エネルギー・資源学会、環境経済・政策学会、東アジア環境資源経済学会（EAAERE）、中国経済経営学会"]
+
+honors:
+  en: ["Doctoral student support grants, Graduate School of Economics, Kyoto University (2017–2019)", "Asia Future Leaders Scholarship (AFLSP), Bai Xian Asia Institute & Kyoto University (2016)", "Merit Student, Peking University (2015)"]
+  zh: ["京都大学经济学研究科 博士生研究支援补助（2017–2019）", "百贤亚洲研究院 & 京都大学 亚洲未来领袖奖学金（AFLSP，全额，2016）", "北京大学 三好学生（2015）"]
+  ja: ["京都大学大学院経済学研究科 博士課程学生支援補助金（2017–2019）", "百賢アジア研究院・京都大学 アジア未来リーダー奨学金（AFLSP、2016）", "北京大学 三好学生（2015）"]
