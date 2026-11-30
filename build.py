@@ -57,6 +57,7 @@ TAGS = {
     "Open access":          {"en": "Open access", "zh": "开放获取", "ja": "オープンアクセス"},
     "Review":               {"en": "Review", "zh": "综述", "ja": "レビュー論文"},
     "Corresponding author": {"en": "Corresponding author", "zh": "通讯作者", "ja": "責任著者"},
+    "Special issue":        {"en": "Special issue: JSPS (A) results", "zh": "科研费成果特集", "ja": "科研費成果特集"},
 }
 
 ME = re.compile(r"(Zhang, T\.\*?|张砣|張砣)")

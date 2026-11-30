@@ -74,6 +74,11 @@ news:
       ja: "PyPSA-meets-Earth LAB 2026（イタリア・ピサ、オンライン）で日本のエネルギー輸入削減コストについて報告。"
   - date: "2026-10"
     text:
+      en: "Paper on *retail electricity deregulation and household prices in Japan* published in *財政と公共政策 (Public Finance and Public Policy)*, special issue on JSPS Grant-in-Aid (A) results."
+      zh: "日本电力零售自由化与居民电价的论文发表于《財政と公共政策》（Public Finance and Public Policy）科研费成果特集。"
+      ja: "電力小売自由化と家庭用電力価格に関する論文が『財政と公共政策』科研費成果特集に掲載。"
+  - date: "2026-10"
+    text:
       en: "Guest speaker at Xplore Sendai 2026 (Energy Exemplar) on offshore-wind integration in Tohoku with EV charging and hydrogen storage."
       zh: "受邀在 Xplore Sendai 2026（Energy Exemplar）报告东北地区海上风电整合：电动汽车智能充电与氢储能协同优化。"
       ja: "Xplore Sendai 2026（Energy Exemplar）にゲストスピーカーとして登壇。東北地域の洋上風力統合における EV スマート充電と水素貯蔵の協調最適化を報告。"
@@ -125,6 +130,7 @@ journal_articles:
     year: 2026
     title: "Electricity retail deregulation and household prices: Lessons from Japan's experience"
     venue: "財政と公共政策 (Public Finance and Public Policy), 48(2), No. 80"
+    tags: [Special issue]
   - authors: "Kobashi, T., Xiao, J., & Zhang, T."
     year: 2025
     title: "Enabling maximum decarbonization from districts in Kyoto through rooftop PVs by integrating with EVs as battery"
