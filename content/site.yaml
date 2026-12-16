@@ -68,6 +68,12 @@ news:
       zh: "预告：*ICP Conference 2027 on SolarEV City* 将于 2027 年 3 月 18–20 日在东北大学（仙台）举行，本人为会务组成员。论文投稿截止 2026 年 12 月 15 日。"
       ja: "予告：*ICP Conference 2027 on SolarEV City*（2027年3月18–20日、東北大学・仙台）を運営メンバーとして準備中。論文投稿締切は 2026年12月15日。"
     url: "https://icp.kankyo.tohoku.ac.jp/icp2027/"
+  - date: "2026-12"
+    text:
+      en: "Launched a public *JEPX day-ahead price forecast* for all 9 areas of Japan, issued every day before gate closure and scored automatically."
+      zh: "公开上线 *JEPX 日前电价预测系统*：每天在申报截止前发布日本 9 个供电区的次日电价预测，并自动评分。"
+      ja: "*JEPX スポット価格の翌日予測*サイトを公開。全国 9 エリアの価格を毎日、入札締切前に予測し、約定後に自動で採点。"
+    url: "https://houmianbaogithub.github.io/jepx-forecast/"
   - date: "2026-11"
     text:
       en: "Paper on *EV flexibility and hydrogen storage for Namie Town* published in *Energies* (open access); model and data are on GitHub."
@@ -303,6 +309,14 @@ presentations:
 # Open code & models
 # ---------------------------------------------------------------------
 code:
+  - name: {en: "JEPX Day-Ahead Price Forecast (Dec 2026–present)", zh: "JEPX 日前电价预测系统（2026.12 至今）", ja: "JEPX スポット価格 翌日予測（2026年12月〜）"}
+    url: {en: "https://houmianbaogithub.github.io/jepx-forecast/en/", zh: "https://houmianbaogithub.github.io/jepx-forecast/zh/", ja: "https://houmianbaogithub.github.io/jepx-forecast/"}
+    live: true          # link label "Live site" instead of "Repository"
+    tool: "PyTorch · XGBoost · PyPSA"
+    text:
+      en: "A public system that forecasts next-day prices for Japan's 9 areas (48 half-hour slots) before gate closure every day and scores them automatically. It combines a Transformer ensemble, an XGBoost correction layer and a nationwide dispatch model (~320 thermal units). MAE of 2.21 yen/kWh in a 365-day rolling backtest, about 22% below the LEAR benchmark."
+      zh: "每天在申报截止前公开发布日本 9 个供电区、48 个时段的次日电价预测，出清后自动评分。方法为 Transformer 集成 + XGBoost 修正 + 全国需给优化模型（约 320 台火电机组）。365 天滚动回测的 MAE 为 2.21 日元/kWh，比 LEAR 基准低约 22%。"
+      ja: "日本の 9 エリア・48 コマの翌日スポット価格を毎日、入札締切前に予測・公開し、約定後に自動で採点するシステム。Transformer アンサンブル、XGBoost による修正層、全国の需給最適化モデル（火力約 320 基）を組み合わせています。365 日のローリング・バックテストで MAE 2.21 円/kWh（LEAR ベンチマーク比で約 22% 低い）。"
   - name: "namie-ev-hydrogen-cooptimization"
     url: "https://github.com/HouMianbaoGitHub/namie-ev-hydrogen-cooptimization"
     tool: "PyPSA"

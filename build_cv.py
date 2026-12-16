@@ -279,7 +279,7 @@ class Builder:
         for line in (
             f"期刊论文 {len(arts)} 篇，其中第一/通讯/独立作者 {len(lead)} 篇，中科院一区 {len(top)} 篇；审稿中论文 {len(DATA['under_review'])} 篇。",
             f"主持科研项目 {len(pi)} 项（含日本学术振兴会项目 2 项），担任子课题负责人/研究分担者 {len(sub)} 项（含国家社科基金重大项目子课题）。",
-            f"国内外学术报告 {talks} 次；公开能源系统模型与代码 {len(DATA['code'])} 套（PyPSA / PLEXOS）。",
+            f"国内外学术报告 {talks} 次；公开能源系统模型、电价预测系统与代码 {len(DATA['code'])} 套（PyPSA / PLEXOS / PyTorch 等）。",
         ):
             cv.bullet(line)
         reps = [i for i in self.priv.get("representative", []) if i in by_id(arts)]
@@ -377,7 +377,7 @@ class Builder:
         cv, lang = self.cv, self.lang
         cv.heading(LBL["code"][lang])
         for c in DATA["code"]:
-            cv.bullet(f"**{c['name']}** ({c['tool']}) — {t(c['text'], lang)} {c['url']}")
+            cv.bullet(f"**{t(c['name'], lang)}** ({c['tool']}) — {t(c['text'], lang)} {t(c['url'], lang)}")
         cv.heading(LBL["teaching"][lang])
         cv.rows([(t(b["place"], lang), SEP[lang].join(t(b["items"], lang))) for b in DATA["teaching"]])
         if not self.recent:

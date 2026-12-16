@@ -49,6 +49,7 @@ L = {  # interface labels
     "corr_note":    {"en": "* corresponding author", "zh": "* 通讯作者", "ja": "* 責任著者"},
     "updated":      {"en": "Last updated", "zh": "更新于", "ja": "最終更新"},
     "repo":         {"en": "Repository", "zh": "代码仓库", "ja": "リポジトリ"},
+    "live":         {"en": "Live site", "zh": "在线网站", "ja": "公開サイト"},
     "menu":         {"en": "Menu", "zh": "目录", "ja": "メニュー"},
     "lang":         {"en": "Language", "zh": "语言", "ja": "言語"},
 }
@@ -177,8 +178,8 @@ def sec_talks(lang, base):
 
 def sec_code(lang, base):
     cards = "".join(
-        f'<a class="card repo" href="{c["url"]}"><span class="tool">{html.escape(c["tool"])}</span>'
-        f'<h3>{html.escape(c["name"])}</h3><p>{md(t(c["text"], lang))}</p><span class="more">{L["repo"][lang]} →</span></a>'
+        f'<a class="card{"" if c.get("live") else " repo"}" href="{t(c["url"], lang)}"><span class="tool">{html.escape(c["tool"])}</span>'
+        f'<h3>{html.escape(t(c["name"], lang))}</h3><p>{md(t(c["text"], lang))}</p><span class="more">{L["live" if c.get("live") else "repo"][lang]} →</span></a>'
         for c in DATA["code"])
     return f'<section id="code"><h2>{L["code"][lang]}</h2><div class="grid">{cards}</div></section>'
 
